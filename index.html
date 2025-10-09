@@ -5,6 +5,73 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>KontactoYa - Futurista</title>
   <style>
+
+    /* --- INTRO DE BIENVENIDA --- */
+    #intro {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0a0015, #220033);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+    #intro h1 {
+      font-size: 3.5rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ff00cc, #6b2bff, #00ccff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0;
+      transform: scale(0.8);
+      animation: introPop 1.5s forwards;
+      text-shadow: 0 0 20px #ff00cc55, 0 0 40px #00ccff44;
+    }
+    @keyframes introPop {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    #intro.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+ /* HERO */
+    .hero{
+      position:relative;z-index:10;
+      padding:110px 24px 60px;
+      text-align:center;
+      max-width:1100px;
+      margin:0 auto
+    }
+    .hero h1{
+      font-size:4rem;margin-bottom:6px;line-height:1;font-weight:800;
+      background:linear-gradient(90deg,#ff00cc,#6b2bff,#00ccff);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      letter-spacing:1px;
+      opacity:0; transform:translateY(30px);
+    }
+    .hero p{
+      color:#cfc7df;max-width:780px;margin:18px auto 28px;font-size:1.05rem;
+      opacity:0; transform:translateY(30px);
+    }
+    .hero .btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+      opacity:0; transform:translateY(30px);
+    }
+
+    /* Animaciones escalonadas Hero */
+    .hero.show h1 {animation: fadeUp 1s forwards 0.3s;}
+    .hero.show p {animation: fadeUp 1s forwards 0.8s;}
+    .hero.show .btns {animation: fadeUp 1s forwards 1.4s;}
+
+    @keyframes fadeUp {
+      to {opacity:1; transform:translateY(0);}
+    }
+
     /* RESET Y CONFIGURACIÓN GLOBAL */
     *{box-sizing:border-box;margin:0;padding:0}
 html, body {
@@ -82,7 +149,7 @@ html::before, body::before {
       display:flex;gap:16px;justify-content:center;flex-wrap:wrap
     }
 
-    /* CUADRO DIFUMINADO BAJO "MARCO TE AMO" */
+    /* CUADRO DIFUMINADO BAJO "Somos KontactoYa" */
     .cta-box {
       margin: 30px auto 0;
       width: 92%;
@@ -200,10 +267,15 @@ html::before, body::before {
   </style>
 </head>
 <body>
+   <!-- INTRO DE BIENVENIDA -->
+  <div id="intro">
+    <h1>NYUK COMPANY PRESENT</h1>
+  </div>
+  
 <div id="fondo-dinamico"></div>
 <script>
   // Solo cambia aquí el nombre según lo que desees
-  const fondoActual = "fondo2.mp4"; // O "fondo2.mp4"
+  const fondoActual = "fondo2.MP4"; // O "fondo2.mp4"
 
   function setFondoDinamico(nombre) {
     const cont = document.getElementById("fondo-dinamico");
@@ -257,7 +329,7 @@ html::before, body::before {
   <!-- HERO principal -->
      <div class="cta-box">
   <header class="hero" id="hero">
-    <h1>MARCO TE AMO</h1>
+    <h1>Somos KontactoYa</h1>
     <p>En KontactoYa cada cliente confía, cada asesor brilla y cada venta marca la diferencia. ⭐👩‍💼🚀</p>
     <div class="btns">
       <button class="btn-neon-3d" onclick="mostrar('empresa')">
@@ -512,7 +584,20 @@ html::before, body::before {
     animate();
   })();
   </script>
-</body>
 
+  <script>
+  window.addEventListener("load", () => {
+    const intro = document.getElementById("intro");
+    const hero = document.getElementById("hero");
+    setTimeout(() => {
+      intro.classList.add("hidden"); // oculta intro
+      hero.classList.add("show");    // muestra hero
+    }, 2000); // espera 2 segundos
+  });
+</script>
+
+</body>
 </html>
+
+
 
