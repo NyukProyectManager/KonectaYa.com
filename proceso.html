@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Procesos de KonectaYa</title>
+  <style>
+    body {
+      min-height: 100vh;
+      background: linear-gradient(120deg,#180044 0%,#2a0050 60%,#230041 100%);
+      color: #f7f7ff;
+      font-family: Inter,Poppins,sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .hero-proceso {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 60px 24px 40px 24px;
+      max-width: 700px;
+      margin: 0 auto 18px auto;
+    }
+    .hero-proceso h1 {
+      font-size: 2.7rem;
+      background: linear-gradient(90deg,#ff00cc 2%,#6b2bff 37%,#00ccff 76%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 2px 22px #ff00cc99);
+      animation: shineText 3.5s infinite linear;
+    }
+    @keyframes shineText {
+      0%,100%{text-shadow:0 0 22px #ff00cc99,0 0 0 #6b2bff}
+      60%{text-shadow:0 0 42px #6b2bff99,0 2px 32px #00ccff99}
+    }
+    .hero-proceso .desc {
+      font-size: 1.26rem;
+      color: #ffe2fc;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 16px #6b2bff44;
+      font-weight: 500;
+      line-height: 1.44;
+    }
+    .timeline-container {
+      position: relative;
+      padding: 0 0 30px 0;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .timeline {
+      position: relative;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 44px;
+      top: 0;
+      width: 6px;
+      height: 100%;
+      background: linear-gradient(180deg,#ff00cc 0%,#6b2bff 60%,#00ccff 100%);
+      border-radius: 12px;
+      box-shadow: 0 0 18px #6b2bff44;
+      z-index: 0;
+    }
+    .timeline-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 22px;
+      position: relative;
+      margin-bottom: 42px;
+      opacity: 0;
+      transform: translateY(32px);
+      animation: fadeSlideIn 1s forwards;
+    }
+    .timeline-step:nth-child(1){animation-delay:.1s;}
+    .timeline-step:nth-child(2){animation-delay:.35s;}
+    .timeline-step:nth-child(3){animation-delay:.65s;}
+    .timeline-step:nth-child(4){animation-delay:.95s;}
+    .timeline-step:nth-child(5){animation-delay:1.25s;}
+    .timeline-step:nth-child(6){animation-delay:1.55s;}
+    @keyframes fadeSlideIn {
+      to {opacity:1;transform:none;}
+    }
+    .step-icon {
+      flex-shrink: 0;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg,#ff00cc33 0%,#6b2bff55 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      box-shadow: 0 0 28px #ff00cc44, 0 2px 14px #6b2bff33;
+      position: relative;
+      z-index: 2;
+      margin-top: 0;
+      border: 3px solid #fff2;
+      filter: drop-shadow(0 4px 18px #6b2bff99);
+    }
+    .step-content {
+      background: rgba(255,255,255,0.03);
+      border-radius: 16px;
+      padding: 18px 18px 12px 22px;
+      box-shadow: 0 2px 14px #6b2bff0a;
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+      flex: 1;
+    }
+    .step-title {
+      font-weight: 700;
+      font-size: 1.23rem;
+      color: #ff00cc;
+      margin-bottom: 5px;
+      letter-spacing: 0.7px;
+      text-shadow: 0 0 14px #ff00cc44;
+    }
+    .step-desc {
+      color: #fff;
+      font-size: 1.04rem;
+      line-height: 1.7;
+      margin-bottom: 8px;
+    }
+    .step-benefits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 9px;
+    }
+    .step-benefits span {
+      background: linear-gradient(90deg,#ff00cc33 0,#6b2bff33 100%);
+      padding: 2.5px 10px;
+      border-radius: 22px;
+      font-size: 0.98rem;
+      white-space: nowrap;
+      color: #ffe2fc;
+      font-weight: 500;
+      box-shadow: 0 2px 8px #ff00cc11;
+      transition: background .2s,color .2s,box-shadow .2s;
+      cursor: pointer;
+    }
+    .step-benefits span:hover {
+      background:linear-gradient(90deg,#ff00cc 0,#6b2bff 100%);
+      color:#fff;
+      box-shadow:0 2px 18px #6b2bff77;
+    }
+    .call-to-action {
+      text-align:center;
+      margin-top: 16px;
+      margin-bottom: 18px;
+      font-size: 1.22rem;
+      color: #ffe2fc;
+      text-shadow: 0 2px 8px #ff00cc44;
+    }
+    /* BOTONES 3D NEÓN CRISTALIZADOS */
+    .btn-neon-3d {
+      position: relative;
+      display: inline-block;
+      padding: 18px 48px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      border: none;
+      border-radius: 32px;
+      background: rgba(40,20,60,0.22); /* Transparencia con efecto cristal */
+      box-shadow: 0 12px 32px #40008044, 0 2px 12px #ff00cc44, 0 0 0 2px #fff2 inset;
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(.45,.8,.55,1.45), box-shadow 0.25s;
+      text-shadow: 0 0 8px #ff00cc, 0 0 18px #00ccff;
+      border: 2px solid #ff00cc88;
+      z-index: 1;
+      margin: 10px;
+
+      
+    }
+
+    nav .btn-neon-3d {
+  padding: 8px 16px;
+  font-size: 0.98rem;
+  border-radius: 24px;
+  min-width: unset;
+  margin: 0;
+}
+nav .btn-neon-3d .aura {
+  width: 70px; height: 70px;
+}
+@media(max-width:600px){
+  nav .btn-neon-3d {padding:6px 6px;font-size:0.93rem;}
+}
+
+
+
+    .btn-neon-3d:hover {
+      transform: translateY(-3px) scale(1.08) rotateZ(-1deg);
+      box-shadow: 0 20px 54px #ff00cc66, 0 4px 20px #00ccffaa, 0 0 0 4px #fff4 inset;
+      border-color: #00ccff;
+    }
+
+
+    /* Aura circular animada alrededor del botón */
+    .btn-neon-3d .aura {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,0,204,0.25) 0%, rgba(0,204,255,0.12) 100%);
+      filter: blur(18px);
+      transform: translate(-50%,-50%) scale(1.2);
+      pointer-events: none;
+      animation: moveAura 2.4s infinite linear;
+      z-index: -1;
+      mix-blend-mode: lighten;
+    }
+
+
+    /* Animación del aura */
+    @keyframes moveAura {
+      0% { transform: translate(-50%,-50%) scale(1.2) rotate(0deg);}
+      50%{ transform: translate(-52%,-48%) scale(1.29) rotate(12deg);}
+      80%{ transform: translate(-47%,-52%) scale(1.13) rotate(-7deg);}
+      100%{ transform: translate(-50%,-50%) scale(1.2) rotate(0deg);}
+    }
+
+
+    /* Estela de partículas que sigue el cursor sobre los botones */
+    .btn-neon-3d .trail {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 50%;
+      z-index: 2;
+      mix-blend-mode: lighten;
+      animation: fadeTrailBtn 0.8s linear forwards;
+    }
+    @keyframes fadeTrailBtn {
+      0% {opacity:0.9;}
+      70%{opacity:0.2;}
+      100%{opacity:0;}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="hero-proceso">
+    <h1>Procesos de KonectaYa</h1>
+    <div class="desc">
+      <span>¡Así transformamos tu atención y ventas en resultados medibles!</span>
+    </div>
+  </div>
+  <div class="section">
+    <div class="timeline-container">
+      <ul class="timeline">
+        <li class="timeline-step">
+          <div class="step-icon">🔍</div>
+          <div class="step-content">
+            <div class="step-title">1. Descubrimiento y Análisis de Necesidades</div>
+            <div class="step-desc">
+              Diagnóstico inicial para entender tu empresa, canales y objetivos. <br>
+              Definimos metas claras y alineamos expectativas. Identificamos canales clave: llamadas, chat, redes, email, WhatsApp Business.
+            </div>
+            <div class="step-benefits">
+              <span>✅ Identificación precisa de oportunidades</span>
+              <span>✅ Propuesta personalizada</span>
+              <span>✅ Alineación de expectativas</span>
+            </div>
+          </div>
+        </li>
+        <li class="timeline-step">
+          <div class="step-icon">🎯</div>
+          <div class="step-content">
+            <div class="step-title">2. Diseño de la Estrategia a Medida</div>
+            <div class="step-desc">
+              Creamos un plan estratégico, guiones personalizados y seleccionamos las mejores herramientas (CRM, chatbots, dashboards).<br>
+              Definimos KPIs: conversión, NPS/CSAT, tiempos de atención.
+            </div>
+            <div class="step-benefits">
+              <span>🚀 Procesos claros y eficientes</span>
+              <span>🚀 Estrategia alineada a tu mercado</span>
+              <span>🚀 Métricas desde el día uno</span>
+            </div>
+          </div>
+        </li>
+        <li class="timeline-step">
+          <div class="step-icon">👩‍💻</div>
+          <div class="step-content">
+            <div class="step-title">3. Capacitación y Preparación del Equipo</div>
+            <div class="step-desc">
+              Formación en productos, servicios, objeciones y protocolos de tu marca. <br>
+              Entrenamiento en habilidades blandas, simulaciones y pruebas piloto.
+            </div>
+            <div class="step-benefits">
+              <span>👩‍💻 Equipo que representa tu marca</span>
+              <span>🎯 Menor margen de error</span>
+              <span>📈 Clientes satisfechos</span>
+            </div>
+          </div>
+        </li>
+        <li class="timeline-step">
+          <div class="step-icon">📞</div>
+          <div class="step-content">
+            <div class="step-title">4. Ejecución Operativa</div>
+            <div class="step-desc">
+              Atención omnicanal: llamadas, correos, chatbots, WhatsApp y redes sociales.<br>
+              Gestión de clientes en tiempo real y protocolos de escalamiento.
+            </div>
+            <div class="step-benefits">
+              <span>✅ Respuestas rápidas</span>
+              <span>✅ Clientes escuchados</span>
+              <span>✅ Fidelización y confianza</span>
+            </div>
+          </div>
+        </li>
+        <li class="timeline-step">
+          <div class="step-icon">🕵️‍♂️</div>
+          <div class="step-content">
+            <div class="step-title">5. Monitoreo, Supervisión y Control de Calidad</div>
+            <div class="step-desc">
+              Supervisión en tiempo real y auditorías internas. <br>
+              Uso de IA para análisis de sentimiento, palabras clave y calidad.
+            </div>
+            <div class="step-benefits">
+              <span>🔎 Transparencia total</span>
+              <span>📊 Reportes claros</span>
+              <span>⚡ Mejora continua</span>
+            </div>
+          </div>
+        </li>
+        <li class="timeline-step">
+          <div class="step-icon">📈</div>
+          <div class="step-content">
+            <div class="step-title">6. Reportes, Optimización y Escalabilidad</div>
+            <div class="step-desc">
+              Reportes personalizados, recomendaciones de mejora y escalabilidad sin perder calidad.<br>
+              Servicio evolutivo y socio estratégico a largo plazo.
+            </div>
+            <div class="step-benefits">
+              <span>📈 Crecimiento medible</span>
+              <span>🔄 Procesos evolutivos</span>
+              <span>🤝 Socio estratégico</span>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="call-to-action">
+      ¿Listo para transformar tu proceso de ventas y atención?<br>
+      <b>¡Contáctanos y comienza hoy!</b>
+    </div>
+    <div style="text-align:center;">
+      <a class="btn-neon-3d" href="contacto-empresa.html">
+        Contactar equipo
+        <span class="aura"></span>
+      </a>
+    </div>
+  </div>
+  <script>
+    // Efecto de estela en botón neon
+    document.querySelectorAll('.btn-neon-3d').forEach(btn=>{
+      btn.addEventListener('mousemove',function(e){
+        let rect = btn.getBoundingClientRect();
+        let x = e.clientX - rect.left;
+        let y = e.clientY - rect.top;
+        let trail = document.createElement('span');
+        trail.className = 'trail';
+        trail.style.left = x + 'px';
+        trail.style.top = y + 'px';
+        trail.style.width = (28+Math.random()*26) + 'px';
+        trail.style.height = trail.style.width;
+        trail.style.background = 'radial-gradient(circle,rgba(255,0,200,0.19) 0%,rgba(0,200,255,0.09) 80%,rgba(0,0,0,0) 100%)';
+        trail.style.boxShadow = '0 0 24px 6px #ff00cc88,0 0 48px 24px #00ccff33';
+        btn.appendChild(trail);
+        setTimeout(()=>btn.removeChild(trail),700);
+      });
+    });
+  </script>
+</body>
+</html>
