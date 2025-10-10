@@ -6,6 +6,7 @@
   <title>KontactoYa - Futurista</title>
   <style>
 
+
     /* --- INTRO DE BIENVENIDA --- */
     #intro {
       position: fixed;
@@ -22,6 +23,7 @@
       font-weight: 900;
       background: linear-gradient(90deg, #ff00cc, #6b2bff, #00ccff);
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
       opacity: 0;
       transform: scale(0.8);
@@ -39,6 +41,7 @@
       visibility: hidden;
     }
 
+
  /* HERO */
     .hero{
       position:relative;z-index:10;
@@ -51,6 +54,12 @@
       font-size:4rem;margin-bottom:6px;line-height:1;font-weight:800;
       background:linear-gradient(90deg,#ff00cc,#6b2bff,#00ccff);
       -webkit-background-clip:text;
+      background-clip: text;
+      background-clip: text;
+      background-clip:text;
+      background-clip:text;
+      background-clip:text;
+      background-clip:text;
       -webkit-text-fill-color:transparent;
       letter-spacing:1px;
       opacity:0; transform:translateY(30px);
@@ -63,14 +72,17 @@
       opacity:0; transform:translateY(30px);
     }
 
+
     /* Animaciones escalonadas Hero */
     .hero.show h1 {animation: fadeUp 1s forwards 0.3s;}
     .hero.show p {animation: fadeUp 1s forwards 0.8s;}
     .hero.show .btns {animation: fadeUp 1s forwards 1.4s;}
 
+
     @keyframes fadeUp {
       to {opacity:1; transform:translateY(0);}
     }
+
 
     /* RESET Y CONFIGURACIÓN GLOBAL */
     *{box-sizing:border-box;margin:0;padding:0}
@@ -84,6 +96,7 @@ html, body {
   z-index: 0;
 }
 
+
 /* Overlay oscuro + blur futurista */
 html::before, body::before {
   content: "";
@@ -93,6 +106,7 @@ html::before, body::before {
   backdrop-filter: blur(3px);      /* difumina */
   z-index: -1; /* queda detrás del contenido */
 }
+
 
     #bg-video {
   position: fixed;
@@ -105,11 +119,14 @@ html::before, body::before {
   filter: brightness(0.6) blur(2px); /* oscurecer + difuminar */
 }
 
+
     /* Contenedor para el fondo animado de Three.js */
     #three-container{position:fixed;inset:0;z-index:-2}
 
+
     /* Canvas para partículas de colores */
     canvas#particles{position:fixed;inset:0;z-index:-3;pointer-events:none}
+
 
     /* Barra de navegación superior */
     nav{
@@ -126,6 +143,7 @@ html::before, body::before {
     nav ul{display:flex;gap:20px;list-style:none}
     nav a{color:#ddd;text-decoration:none;font-weight:500;cursor:pointer}
     nav a:hover{color:#ff33cc}
+
 
     /* HERO (sección principal de bienvenida) */
     .hero{
@@ -144,10 +162,12 @@ html::before, body::before {
     }
       .hero p{color:#cfc7df;max-width:780px;margin:18px auto 28px;font-size:1.05rem}
 
+
     /* Contenedor de botones principales */
     .hero .btns{
       display:flex;gap:16px;justify-content:center;flex-wrap:wrap
     }
+
 
     /* CUADRO DIFUMINADO BAJO "Somos KontactoYa" */
     .cta-box {
@@ -166,6 +186,7 @@ html::before, body::before {
       margin-bottom: 18px;
       color: #ddd;
     }
+
 
     /* BOTONES 3D NEÓN CRISTALIZADOS */
     .btn-neon-3d {
@@ -187,12 +208,32 @@ html::before, body::before {
       border: 2px solid #ff00cc88;
       z-index: 1;
       margin: 10px;
+
+      
     }
+
+    nav .btn-neon-3d {
+  padding: 8px 16px;
+  font-size: 0.98rem;
+  border-radius: 24px;
+  min-width: unset;
+  margin: 0;
+}
+nav .btn-neon-3d .aura {
+  width: 70px; height: 70px;
+}
+@media(max-width:600px){
+  nav .btn-neon-3d {padding:6px 6px;font-size:0.93rem;}
+}
+
+
+
     .btn-neon-3d:hover {
       transform: translateY(-3px) scale(1.08) rotateZ(-1deg);
       box-shadow: 0 20px 54px #ff00cc66, 0 4px 20px #00ccffaa, 0 0 0 4px #fff4 inset;
       border-color: #00ccff;
     }
+
 
     /* Aura circular animada alrededor del botón */
     .btn-neon-3d .aura {
@@ -209,6 +250,7 @@ html::before, body::before {
       mix-blend-mode: lighten;
     }
 
+
     /* Animación del aura */
     @keyframes moveAura {
       0% { transform: translate(-50%,-50%) scale(1.2) rotate(0deg);}
@@ -216,6 +258,7 @@ html::before, body::before {
       80%{ transform: translate(-47%,-52%) scale(1.13) rotate(-7deg);}
       100%{ transform: translate(-50%,-50%) scale(1.2) rotate(0deg);}
     }
+
 
     /* Estela de partículas que sigue el cursor sobre los botones */
     .btn-neon-3d .trail {
@@ -232,6 +275,7 @@ html::before, body::before {
       100%{opacity:0;}
     }
 
+
     /* SECCIONES SECUNDARIAS (Nosotros, Empresa, Asesor) */
     .section{
       display:none;
@@ -247,8 +291,10 @@ html::before, body::before {
     .section h2{font-size:1.6rem;margin-bottom:12px}
     .section p{color:#d2cfe0;line-height:1.6}
 
+
     /* Animación de aparición */
     @keyframes ap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
 
     /* FOOTER */
     footer{
@@ -257,6 +303,7 @@ html::before, body::before {
       padding:36px 12px;
       color:#999;font-size:.9rem
     }
+
 
     /* RESPONSIVE (pantallas pequeñas) */
     @media(max-width:600px){
@@ -271,16 +318,18 @@ html::before, body::before {
   <div id="intro">
     <h1>NYUK COMPANY PRESENT</h1>
   </div>
-  
+ 
 <div id="fondo-dinamico"></div>
 <script>
   // Solo cambia aquí el nombre según lo que desees
-  const fondoActual = "fondo2.mp4"; // O "fondo2.mp4"
+  const fondoActual = "fondo1.jpeg"; // O "fondo2.mp4"
+
 
   function setFondoDinamico(nombre) {
     const cont = document.getElementById("fondo-dinamico");
     cont.innerHTML = "";
     const ext = nombre.split('.').pop().toLowerCase();
+
 
     if (["mp4", "webm", "ogg"].includes(ext)) {
       // Si es video
@@ -304,27 +353,31 @@ html::before, body::before {
     }
   }
 
+
   setFondoDinamico(fondoActual);
 </script>
-  
+ 
+
 
   <!-- Contenedor Three.js (fondo líquido animado) -->
   <div id="three-container"></div>
   <!-- Canvas partículas flotantes -->
   <canvas id="particles"></canvas>
 
+
   <!-- NAVBAR -->
 <nav>
   <h2>KontactoYa</h2>
   <ul>
-    <li><a href="#" onclick="mostrarHero()">Inicio</a></li>
-    <li><a href="#" onclick="mostrar('nosotros')">Nosotros</a></li>
-    <li><a href="#">Servicios</a></li>
-    <li><a href="#">Clientes</a></li>
-    <li><a href="#">Proceso</a></li>
-    <li><a href="#" onclick="mostrar('empresa')">Contáctanos</a></li>
+    <li><a class="btn-neon-3d" href="#" onclick="mostrarHero()">Inicio<span class="aura"></span></a></li>
+    <li><a class="btn-neon-3d" href="#" onclick="mostrar('nosotros')">Nosotros<span class="aura"></span></a></li>
+    <li><a class="btn-neon-3d" href="#">Servicios<span class="aura"></span></a></li>
+    <li><a class="btn-neon-3d" href="#">Clientes<span class="aura"></span></a></li>
+    <li><a class="btn-neon-3d" href="proceso.html">Proceso<span class="aura"></span></a></li>
+    <li><a class="btn-neon-3d" href="#" onclick="mostrar('empresa')">Contáctanos<span class="aura"></span></a></li>
   </ul>
 </nav>
+
 
   <!-- HERO principal -->
      <div class="cta-box">
@@ -343,6 +396,7 @@ html::before, body::before {
     </div>
   </header>
 
+
   <!-- SECCIÓN NOSOTROS -->
   <section id="nosotros" class="section" aria-hidden="true">
     <h2>❓ ¿Quiénes somos?</h2>
@@ -356,6 +410,7 @@ html::before, body::before {
   Nuestro propósito es conectar empresas con sus clientes de forma efectiva, asegurando experiencias positivas que se traduzcan en confianza, lealtad y más ventas.
 </p>
 
+
 <h3>🚀 ¿Qué nos hace diferentes?</h3>
 <p>
   👩‍💼 <b>Asesores activos y proactivos:</b> Nuestro equipo está conformado por personas competitivas, con hambre de ventas y pasión por superar metas.<br>
@@ -365,23 +420,28 @@ html::before, body::before {
   🔥 <b>Ambiente competitivo y motivador:</b> Creamos una cultura de trabajo en la que nuestros asesores se sienten motivados, reconocidos y siempre listos para dar lo mejor.
 </p>
 
+
 <h3>📞 Nuestra misión</h3>
 <p>
   Impulsar a las empresas a alcanzar más clientes y cerrar más ventas a través de un servicio de atención ágil, humano y de calidad.
 </p>
+
 
 <h3>🌟 Nuestra visión</h3>
 <p>
   Ser reconocidos como un call center líder en Latinoamérica, capaz de transformar la manera en que las marcas se comunican con sus clientes, combinando innovación, talento humano y resultados reales.
 </p>
 
+
 <p>
   En KontactoYa no somos solo un call center…<br>
   👉 <b>Somos el puente entre tu empresa y el éxito de tus clientes. 🚀</b>
 </p>
 
+
     </p>
   </section>
+
 
   <!-- SECCIÓN EMPRESA -->
   <section id="empresa" class="section" aria-hidden="true">
@@ -415,6 +475,7 @@ html::before, body::before {
     </div>
   </section>
 
+
   <!-- SECCIÓN ASESOR -->
   <section id="asesor" class="section" aria-hidden="true">
     <h2>🚀 Únete a KontactoYa y conquista tus metas 🚀</h2>
@@ -425,6 +486,7 @@ html::before, body::before {
 <p>
   En KontactoYa sabemos que el éxito se construye con personas competitivas, apasionadas y decididas. Buscamos asesores con verdadera hambre de ventas y dinero, que quieran crecer en un entorno donde cada esfuerzo es visto y recompensado.
 </p>
+
 
 <h3>🎯 Lo que ofrecemos:</h3>
 <ul>
@@ -437,21 +499,25 @@ html::before, body::before {
   <li>🎯 <b>Estabilidad laboral:</b> inclusión en planilla desde el inicio, beneficios de salud, convenios y descuentos corporativos en productos o servicios aliados.</li>
 </ul>
 
+
     </p>
-    <div style="text-align:center;margin-top:18px">
-      <button class="btn-neon-3d">
-        💼 Quiero ser parte 💼
-        <span class="aura"></span>
-      </button>
-    </div>
+<div style="text-align:center;margin-top:18px">
+  <a class="btn-neon-3d" href="postula-asesor.html">
+    💼 Quiero ser parte 💼
+    <span class="aura"></span>
+  </a>
+</div>
   </section>
+
 
   <!-- FOOTER -->
   <footer>© KontactoYa — Perú &amp; España </footer>
 
+
   <!-- LIBRERÍAS THREE.JS -->
   <script src="https://unpkg.com/three@0.154.0/build/three.min.js"></script>
   <script src="https://unpkg.com/three@0.154.0/examples/js/controls/OrbitControls.js"></script>
+
 
   <script>
   /* --------- FUNCIONES DE NAVEGACIÓN --------- */
@@ -473,6 +539,7 @@ html::before, body::before {
     });
     window.scrollTo({top:0,behavior:'smooth'});
   }
+
 
   /* --------- FONDO DE PARTÍCULAS CANVAS --------- */
   (function(){
@@ -505,6 +572,7 @@ html::before, body::before {
     loop();
   })();
 
+
   /* --------- ESTELA DE PARTÍCULAS EN BOTONES --------- */
   document.querySelectorAll('.btn-neon-3d').forEach(btn=>{
     btn.addEventListener('mousemove',function(e){
@@ -524,6 +592,7 @@ html::before, body::before {
     });
   });
 
+
   /* --------- FONDO LÍQUIDO THREE.JS CON SHADERS --------- */
   (function(){
     const container = document.getElementById('three-container');
@@ -536,33 +605,40 @@ html::before, body::before {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.appendChild(renderer.domElement);
 
+
     /* Controles de cámara */
     const controls = new THREE.OrbitControls(camera, renderer.domElement);
     controls.enablePan=false; controls.enableZoom=false;
     controls.autoRotate=true; controls.autoRotateSpeed=0.1; controls.enabled=false;
 
+
     /* Luces */
     const amb = new THREE.AmbientLight(0xffffff, 0.6); scene.add(amb);
     const dir = new THREE.DirectionalLight(0xffb7ff, 0.6); dir.position.set(5,5,5); scene.add(dir);
+
 
     /* Geometrías + Shaders personalizados */
     const geo = new THREE.PlaneGeometry(4.5, 2.6, 200, 120);
     const vertexShader = ` ... `;   // Vertex Shader con ruido simplex
     const fragmentShader = ` ... `; // Fragment Shader con degradado líquido
 
+
     const mat = new THREE.ShaderMaterial({
       vertexShader, fragmentShader, uniforms: {uTime:{value:0.0}},
       transparent: true, side: THREE.DoubleSide, blending: THREE.AdditiveBlending
     });
 
+
     const mesh = new THREE.Mesh(geo, mat);
     mesh.rotation.x = -0.35; mesh.position.set(0, 0.0, 0); scene.add(mesh);
+
 
     /* Segunda capa de líquido */
     const geo2 = new THREE.PlaneGeometry(3.6, 2.0, 160, 100);
     const mat2 = mat.clone(); mat2.uniforms = { uTime: { value: 0.0 } };
     const mesh2 = new THREE.Mesh(geo2, mat2);
     mesh2.position.set(-0.5, -0.25, -0.2); mesh2.rotation.x = -0.28; scene.add(mesh2);
+
 
     /* Animación */
     const clock = new THREE.Clock();
@@ -571,6 +647,7 @@ html::before, body::before {
       camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
     }
     window.addEventListener('resize', onResize);
+
 
     function animate(){
       const t = clock.getElapsedTime();
@@ -585,6 +662,7 @@ html::before, body::before {
   })();
   </script>
 
+
   <script>
   window.addEventListener("load", () => {
     const intro = document.getElementById("intro");
@@ -595,6 +673,7 @@ html::before, body::before {
     }, 2000); // espera 2 segundos
   });
 </script>
+
 
 </body>
 </html>
